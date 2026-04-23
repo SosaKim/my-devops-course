@@ -2,63 +2,62 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-black dark:text-zinc-50">
+      <section className="hero">
+        <div className="container mx-auto max-w-6xl">
+          <div style={{ flex: 1 }}>
+            <h1 className="hero-title">실무 중심 DevOps 전문가 양성</h1>
+            <p className="hero-sub">
+              Next.js 기반의 프론트엔드 실습과 컨테이너·CI/CD 파이프라인을 통해
+              배포 가능한 애플리케이션을 만들고 운영하는 실무 능력을 키웁니다.
+            </p>
+            <div style={{ marginTop: "1.25rem", display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+              <a href="/enroll" className="btn-primary">수강 신청</a>
+              <a href="/course" className="inline-block" style={{ padding: "0.6rem 1rem", borderRadius: 10, border: "1px solid rgba(11,22,19,0.06)" }}>과정 보기</a>
+            </div>
+
+            <div className="features" aria-hidden>
+              <div className="card">
+                <strong>실습 중심</strong>
+                <div className="text-zinc-600">핵심 개념을 실습으로 바로 적용</div>
+              </div>
+              <div className="card">
+                <strong>컨테이너</strong>
+                <div className="text-zinc-600">Docker 이미지 제작과 최적화</div>
+              </div>
+              <div className="card">
+                <strong>CI/CD</strong>
+                <div className="text-zinc-600">자동화된 빌드·테스트·배포 파이프라인</div>
+              </div>
+            </div>
+          </div>
+          <div style={{ width: 420, minWidth: 280, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div className="card" style={{ width: "100%", textAlign: "center" }}>
+              <div style={{ height: 220, background: "linear-gradient(135deg, rgba(11,22,19,0.06), rgba(11,22,19,0.02))", borderRadius: 12 }} />
+              <div style={{ marginTop: 12, color: "#23443d" }}>실습 데모 미리보기</div>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+      </section>
+
+      <main className="mx-auto max-w-6xl py-12 px-6">
+        <section>
+          <h2 className="text-2xl font-semibold mb-4">커리큘럼(예시)</h2>
+          <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
+            <div className="card">
+              <strong>Module 1 — 환경 설정</strong>
+              <div className="text-zinc-600">Node.js, Next.js 기본, 개발 환경 구성</div>
+            </div>
+            <div className="card">
+              <strong>Module 2 — 컨테이너 기초</strong>
+              <div className="text-zinc-600">Dockerfile, 이미지 빌드, 로컬 실행</div>
+            </div>
+            <div className="card">
+              <strong>Module 3 — CI/CD</strong>
+              <div className="text-zinc-600">GitHub Actions로 빌드/테스트/배포 자동화</div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   );

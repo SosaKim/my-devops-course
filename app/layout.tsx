@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -11,6 +11,8 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -25,9 +27,43 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col" style={{ fontFamily: 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial' }}>
+        <header className="w-full" style={{ backgroundColor: "var(--primary)" }}>
+          <nav className="mx-auto flex max-w-6xl items-center justify-between p-6">
+            <a href="/" className="text-lg font-semibold" style={{ color: "#06231f" }}>
+              DevOps Course
+            </a>
+            <div className="flex gap-4 text-sm">
+              <a href="/course" className="hover:underline" style={{ color: "#06231f" }}>
+                Course
+              </a>
+              <a href="/curriculum" className="hover:underline" style={{ color: "#06231f" }}>
+                Curriculum
+              </a>
+              <a href="/instructor" className="hover:underline" style={{ color: "#06231f" }}>
+                Instructor
+              </a>
+              <a href="/admin" className="hover:underline" style={{ color: "#06231f" }}>
+                Admin
+              </a>
+              <a href="/enroll" className="hover:underline btn-primary" style={{ padding: "0.4rem 0.9rem", fontSize: "0.9rem" }}>
+                Enroll
+              </a>
+            </div>
+          </nav>
+        </header>
+
+        {children}
+
+        <footer className="mt-auto border-t" style={{ borderColor: "rgba(11,22,19,0.06)" }}>
+          <div className="mx-auto max-w-6xl p-6" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <div style={{ color: "#23443d" }}>© {new Date().getFullYear()} DevOps Course</div>
+            <div style={{ color: "#23443d" }}>devops-course@example.com</div>
+          </div>
+        </footer>
+      </body>
     </html>
   );
 }

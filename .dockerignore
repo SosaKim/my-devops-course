@@ -1,0 +1,14 @@
+.next
+node_modules
+npm-debug.log
+.env
+.env.local
+.env.development
+.env.test
+.DS_Store
+dist
+.vscode
+.git
+.gitignore
+Dockerfile
+docker-compose.yml
